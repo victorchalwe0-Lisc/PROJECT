@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ClinicAI Zambia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#060e1a;--surf:#0d1824;--card:#111e2e;--bdr:#1a3352;--acc:#00c8f0;--grn:#10b981;--amb:#f59e0b;--red:#ef4444;--pur:#8b5cf6;--pnk:#ec4899;--org:#f97316;--tel:#14b8a6;--zg:#198c37;--zau:#de9a18;--txt:#e2e8f0;--mut:#5a7a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-size:14px;min-height:100vh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--surf)}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.topbar{background:var(--surf);border-bottom:1px solid var(--bdr);padding:0 18px;position:sticky;top:0;z-index:100}
+.topbar-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;height:54px;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.logo-ico{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--zg),var(--zau));display:flex;align-items:center;justify-content:center;font-size:15px}
+.logo-t{font-family:'Syne',sans-serif;font-weight:800;font-size:14px}
+.logo-s{font-size:9px;color:var(--mut)}
+.navscroll{flex:1;overflow-x:auto;display:flex;gap:2px;align-items:center}
+.navscroll::-webkit-scrollbar{height:0}
+.ndiv{width:1px;height:22px;background:var(--bdr);margin:0 4px;flex-shrink:0}
+.nb{background:transparent;border:1px solid transparent;border-radius:7px;padding:5px 10px;color:var(--mut);cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:4px}
+.nb:hover{color:var(--txt)}
+.nb.on{color:var(--acc);background:rgba(0,200,240,.1);border-color:rgba(0,200,240,.3)}
+.nb.qi.on{color:var(--zg);background:rgba(25,140,55,.1);border-color:rgba(25,140,55,.3)}
+.tbar{background:linear-gradient(90deg,rgba(25,140,55,.14),rgba(222,154,24,.06),transparent);border-bottom:1px solid rgba(25,140,55,.18);padding:5px 18px;font-size:11px;display:flex;align-items:center;gap:8px}
+.main{max-width:1400px;margin:0 auto;padding:22px 18px}
+.page{display:none;animation:fi .3s ease}
+.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:12px}
+.card.glow{box-shadow:0 0 18px rgba(0,200,240,.1)}
+.lbl{display:block;color:var(--mut);font-size:10px;letter-spacing:.4px;margin-bottom:4px;text-transform:uppercase}
+input,textarea,select{width:100%;background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:8px 11px;color:var(--txt);font-family:'Inter',sans-serif;font-size:13px;outline:none;color-scheme:dark;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.btn{background:rgba(0,200,240,.1);color:var(--acc);border:1px solid rgba(0,200,240,.3);border-radius:8px;padding:8px 16px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:rgba(0,200,240,.18)}
+.btn:disabled{background:rgba(255,255,255,.04);color:var(--mut);border-color:var(--bdr);cursor:not-allowed}
+.btn.pk{background:rgba(236,72,153,.1);color:var(--pnk);border-color:rgba(236,72,153,.3)}
+.btn.gn{background:rgba(16,185,129,.1);color:var(--grn);border-color:rgba(16,185,129,.3)}
+.btn.am{background:rgba(245,158,11,.1);color:var(--amb);border-color:rgba(245,158,11,.3)}
+.btn.rd{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3)}
+.btn.pu{background:rgba(139,92,246,.1);color:var(--pur);border-color:rgba(139,92,246,.3)}
+.btn.tl{background:rgba(20,184,166,.1);color:var(--tel);border-color:rgba(20,184,166,.3)}
+.btn.zg{background:rgba(25,140,55,.12);color:var(--zg);border-color:rgba(25,140,55,.35)}
+.bdg{display:inline-flex;align-items:center;background:rgba(0,200,240,.1);color:var(--acc);border:1px solid rgba(0,200,240,.3);border-radius:20px;padding:2px 8px;font-size:10px;font-weight:600}
+.sp{width:15px;height:15px;border:2px solid var(--bdr);border-top:2px solid var(--acc);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;display:inline-block}
+.stb{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px;text-align:center}
+.sv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:2px}
+.sl{font-size:10px;color:var(--mut)}
+.pb{background:var(--surf);border-radius:20px;height:6px;overflow:hidden;margin-top:7px}
+.pf{height:100%;border-radius:20px;transition:width .5s}
+.stabs{display:flex;gap:4px;background:var(--surf);border-radius:9px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.stb2{flex:1;min-width:70px;background:transparent;border:1px solid transparent;border-radius:7px;padding:6px 8px;cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;color:var(--mut);transition:all .2s;text-align:center}
+.stb2.on{font-weight:600}
+.stb2.pk.on{background:rgba(236,72,153,.1);color:var(--pnk);border-color:rgba(236,72,153,.3)}
+.stb2.rd.on{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3)}
+.stb2.tl.on{background:rgba(20,184,166,.1);color:var(--tel);border-color:rgba(20,184,166,.3)}
+.stb2.zg.on{background:rgba(25,140,55,.1);color:var(--zg);border-color:rgba(25,140,55,.3)}
+.sec{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.sec-ico{font-size:19px}
+.sec-t{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.sec-s{font-size:11px;color:var(--mut);margin-top:1px;margin-left:27px}
+.smsrow{background:var(--surf);border-radius:8px;padding:10px;margin-bottom:6px}
+.arow{background:var(--surf);border-radius:7px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.arow span{font-size:12px;flex:1}
+.abtns{display:flex;gap:3px}
+.ao{background:transparent;border:1px solid var(--bdr);border-radius:5px;padding:3px 8px;cursor:pointer;font-size:10.5px;color:var(--mut);transition:all .2s}
+.ao.y{background:rgba(16,185,129,.12);color:var(--grn);border-color:rgba(16,185,129,.35)}
+.ao.n{background:rgba(239,68,68,.12);color:var(--red);border-color:rgba(239,68,68,.35)}
+.ao.na{background:rgba(90,122,154,.12);color:var(--mut);border-color:rgba(90,122,154,.35)}
+.drow{background:var(--surf);border:1px solid var(--bdr);border-radius:7px;padding:8px 11px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:8px;margin-bottom:4px;transition:all .2s}
+.drow.on{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.35)}
+.dchk{width:13px;height:13px;border-radius:3px;border:2px solid var(--bdr);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800}
+.dchk.on{background:var(--red);border-color:var(--red);color:#fff}
+.sbtn{flex:1;background:var(--surf);border:1px solid var(--bdr);border-radius:7px;padding:7px 3px;cursor:pointer;font-size:11px;text-align:center;transition:all .2s;color:var(--mut)}
+.sbtn.on{background:rgba(25,140,55,.12);border-color:rgba(25,140,55,.35);color:var(--zg)}
+.cbubble{max-width:72%;padding:9px 13px;border-radius:11px;margin-bottom:9px;font-size:12.5px;line-height:1.6;white-space:pre-wrap}
+.cbubble.u{background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.22);margin-left:auto}
+.cbubble.a{background:var(--surf);border:1px solid var(--bdr)}
+.ct{font-size:9px;color:var(--mut);margin-top:3px;text-align:right}
+.dc{padding:9px 8px;border-radius:8px;cursor:pointer;margin-bottom:4px;transition:all .2s;border:1px solid transparent}
+.dc:hover{background:rgba(255,255,255,.03)}
+.dc.on{background:rgba(0,200,240,.07);border-color:rgba(0,200,240,.28)}
+.cwrap{height:320px;overflow-y:auto;padding:12px;display:flex;flex-direction:column}
+.cempty{text-align:center;color:var(--mut);font-size:12.5px;margin:auto}
+.footer{text-align:center;padding:12px;color:var(--mut);font-size:10px;border-top:1px solid var(--bdr)}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}.main{padding:14px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      <div class="logo-ico">&#9877;</div>
+      <div>
+        <div class="logo-t">ClinicAI <span style="color:var(--zg)">Zambia</span></div>
+        <div class="logo-s">Clinical Intelligence &amp; QI Platform</div>
+      </div>
+    </div>
+    <div class="navscroll">
+      <div id="nc"></div>
+      <div class="ndiv"></div>
+      <div id="nq"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tbar">
+  <span>&#127467;&#127487;</span>
+  <span style="color:var(--zg);font-weight:600">2025/26 QI THEME:</span>
+  <span>Inspiring and Driving Improvement in the Quality and Safety of Healthcare Services in Zambia</span>
+</div>
+
+<div class="main">
+
+<div class="page on" id="pg-cervical">
+  <div class="sec"><span class="sec-ico">&#128302;</span><div><div class="sec-t">Cervical Cancer AI Screening</div><div class="sec-s">AI-assisted risk stratification — not a substitute for PAP smear or physician diagnosis</div></div></div>
+  <div class="card">
+    <div class="g2" style="margin-bottom:11px">
+      <div><label class="lbl">Patient Age</label><input type="number" id="cx-age" placeholder="e.g. 34"/></div>
+      <div><label class="lbl">Last PAP / HPV Test</label><input type="text" id="cx-hist" placeholder="e.g. 2 years ago, normal"/></div>
+    </div>
+    <label class="lbl">Symptoms &amp; Clinical Presentation</label>
+    <textarea id="cx-sym" rows="4" placeholder="Abnormal bleeding, discharge, pelvic pain, HPV status, prior abnormal results, smoking..." style="margin-bottom:11px"></textarea>
+    <button class="btn pu" id="cx-btn" onclick="doCervical()"><span id="cx-bi">&#128302;</span> <span id="cx-bt">Run AI Screening</span></button>
+  </div>
+  <div id="cx-out"></div>
+</div>
+
+<div class="page" id="pg-drugs">
+  <div class="sec"><span class="sec-ico">&#128138;</span><div><div class="sec-t">Drug Interaction Checker</div><div class="sec-s">AI-powered screening to prevent adverse drug events and medication errors</div></div></div>
+  <div class="card">
+    <label class="lbl">Medications (comma-separated)</label>
+    <textarea id="dr-meds" rows="3" placeholder="e.g. Warfarin 5mg, Aspirin 81mg, Metformin 500mg, Cotrimoxazole..." style="margin-bottom:11px"></textarea>
+    <label class="lbl">Patient Conditions</label>
+    <input type="text" id="dr-cond" placeholder="e.g. Diabetes, HIV, Hypertension, Pregnancy, Renal Impairment" style="margin-bottom:11px"/>
+    <button class="btn am" id="dr-btn" onclick="doDrugs()"><span id="dr-bi">&#128138;</span> <span id="dr-bt">Check Interactions</span></button>
+  </div>
+  <div id="dr-out"></div>
+</div>
+
+<div class="page" id="pg-imm">
+  <div class="sec"><span class="sec-ico">&#128137;</span><div><div class="sec-t">Child Immunization SMS Reminders</div><div class="sec-s">Zambia EPI schedule — automated vaccination SMS notifications</div></div></div>
+  <div class="card">
+    <div class="g2">
+      <div><label class="lbl">Child Name</label><input type="text" id="im-child" placeholder="e.g. Baby Mwansa"/></div>
+      <div><label class="lbl">Guardian / Mother</label><input type="text" id="im-guard" placeholder="e.g. Grace Mutale"/></div>
+      <div><label class="lbl">Date of Birth</label><input type="date" id="im-dob"/></div>
+      <div><label class="lbl">Phone (Zambia)</label><input type="text" id="im-phone" placeholder="+260 9XX XXX XXX"/></div>
+    </div>
+  </div>
+  <div id="im-vx"></div>
+  <div id="im-log" style="margin-top:12px"></div>
+</div>
+
+<div class="page" id="pg-mat">
+  <div class="sec"><span class="sec-ico">&#129328;</span><div><div class="sec-t">Maternal Health Module</div><div class="sec-s">Antenatal &amp; postnatal care scheduling with AI SMS reminders — Zambia MoH aligned</div></div></div>
+  <div class="stabs" id="mat-stabs">
+    <button class="stb2 pk on" onclick="matTab(this,'reg')">&#128100; Register</button>
+    <button class="stb2 pk" onclick="matTab(this,'anc')">&#127973; ANC Visits</button>
+    <button class="stb2 pk" onclick="matTab(this,'pnc')">&#128118; PNC Visits</button>
+    <button class="stb2 pk" onclick="matTab(this,'cust')">&#128197; Custom</button>
+    <button class="stb2 pk" id="mat-sms-tab" onclick="matTab(this,'sms')">&#128172; SMS Log (0)</button>
+  </div>
+  <div id="mat-out"></div>
+</div>
+
+<div class="page" id="pg-chat">
+  <div class="sec"><span class="sec-ico">&#128172;</span><div><div class="sec-t">Doctors Consultation Chat</div><div class="sec-s">Secure clinical peer consultation — Zambia referral network</div></div></div>
+  <div style="display:grid;grid-template-columns:185px 1fr;gap:12px">
+    <div class="card" style="padding:10px" id="doc-list"></div>
+    <div class="card" style="padding:0;display:flex;flex-direction:column;min-height:460px">
+      <div id="chat-hdr" style="padding:11px 15px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:9px"></div>
+      <div class="cwrap" id="chat-msgs"><div class="cempty">Select a specialist and start a consultation</div></div>
+      <div style="padding:10px 13px;border-top:1px solid var(--bdr);display:flex;gap:7px">
+        <input type="text" id="chat-in" placeholder="Describe the clinical case..." onkeydown="if(event.key==='Enter')doChat()"/>
+        <button class="btn" id="chat-sb" onclick="doChat()" style="white-space:nowrap">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-safety">
+  <div class="sec"><span class="sec-ico">&#128737;</span><div><div class="sec-t">Patient Safety Incident Reporter</div><div class="sec-s">Log, analyse, and act on adverse events, near-misses and medication errors</div></div></div>
+  <div class="stabs">
+    <button class="stb2 rd on" onclick="safetyTab(this,'rep')">&#128203; Report Incident</button>
+    <button class="stb2 rd" onclick="safetyTab(this,'ana')">&#128269; AI Root Cause</button>
+    <button class="stb2 rd" id="saf-log-tab" onclick="safetyTab(this,'log')">&#128193; Log (0)</button>
+  </div>
+  <div id="saf-out"></div>
+</div>
+
+<div class="page" id="pg-audit">
+  <div class="sec"><span class="sec-ico">&#128203;</span><div><div class="sec-t">Clinical Audit Tool</div><div class="sec-s">Zambia MoH standard-based audits with AI improvement recommendations</div></div></div>
+  <div id="audit-out"></div>
+</div>
+
+<div class="page" id="pg-mdr">
+  <div class="sec"><span class="sec-ico">&#127800;</span><div><div class="sec-t">Maternal Death Review (MDR)</div><div class="sec-s">Structured review — Zambia MoH MDR protocol and Three Delays Framework</div></div></div>
+  <div id="mdr-out"></div>
+</div>
+
+<div class="page" id="pg-fb">
+  <div class="sec"><span class="sec-ico">&#11088;</span><div><div class="sec-t">Patient Feedback &amp; Satisfaction</div><div class="sec-s">Digital exit survey with AI sentiment analysis and QI recommendations</div></div></div>
+  <div class="stabs">
+    <button class="stb2 zg on" onclick="fbTab(this,'srv')">&#128221; Survey</button>
+    <button class="stb2 zg" id="fb-res-tab" onclick="fbTab(this,'res')">&#128202; Results (0)</button>
+    <button class="stb2 zg" onclick="fbTab(this,'ai')">&#129302; AI Analysis</button>
+  </div>
+  <div id="fb-out"></div>
+</div>
+
+</div>
+<div class="footer">&#9877; ClinicAI Zambia &middot; AI-assisted clinical &amp; QI tools &middot; Always validate with qualified medical professionals &middot; &#127467;&#127487; Zambia MoH Aligned</div>
+
+<script>
+var API = 'https://api.anthropic.com/v1/messages';
+var MDL = 'claude-sonnet-4-20250514';
+
+// STATE
+var S = {
+  page:'cervical',
+  imDone:{},imLog:[],
+  matTab:'reg',
+  mom:{name:'',age:'',phone:'',lmp:'',grav:'',para:'',fac:'',clin:''},
+  ancDone:{},pncDone:{},matSms:[],custLog:[],
+  chatDoc:null,chatHist:{1:[],2:[],3:[],4:[]},chatBusy:false,
+  safTab:'rep',incidents:[],lastAna:null,
+  auArea:'Maternity Care',auScores:{},auAud:{name:'',fac:'',ward:'',date:''},auRes:null,
+  mdrDelays:[],mdrDone:[],mdrRes:null,
+  fbTab:'srv',fbF:{fac:'',ward:'',date:'',q1:'',q2:'',q3:'',q4:'',q5:'',com:''},fbResp:[],fbAna:null
+};
+
+// COLORS
+var RC = {grn:'#10b981',amb:'#f59e0b',red:'#ef4444',pur:'#8b5cf6',pnk:'#ec4899',acc:'#00c8f0',tel:'#14b8a6',zg:'#198c37',org:'#f97316',mut:'#5a7a9a'};
+
+function riskC(r){return {Low:RC.grn,Moderate:RC.amb,High:RC.red,Critical:'#ff0044'}[r]||RC.mut;}
+function sevC(s){return {Minor:RC.grn,Moderate:RC.amb,Major:RC.red,Contraindicated:'#ff0044','Near Miss':RC.grn}[s]||RC.mut;}
+function triC(t){return {1:RC.grn,2:RC.amb,3:RC.pnk}[t]||RC.mut;}
+function pcC(p){return p>=80?RC.grn:p>=60?RC.amb:RC.red;}
+
+function bdg(t,c){c=c||RC.acc;return '<span class="bdg" style="background:'+c+'18;color:'+c+';border-color:'+c+'44">'+t+'</span>';}
+function spn(){return '<span class="sp"></span>';}
+function now(){return new Date().toLocaleTimeString();}
+function setH(id,h){var el=document.getElementById(id);if(el)el.innerHTML=h;}
+
+function edd(lmp){
+  if(!lmp)return '';
+  var d=new Date(lmp); d.setDate(d.getDate()+280);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+}
+function ga(lmp){
+  if(!lmp)return '';
+  var days=Math.floor((new Date()-new Date(lmp))/86400000);
+  return Math.floor(days/7)+'w '+days%7+'d';
+}
+
+async function callAI(sys,msg,tok){
+  tok=tok||900;
+  var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:MDL,max_tokens:tok,system:sys,messages:[{role:'user',content:msg}]})});
+  var d=await r.json();
+  var t=(d.content&&d.content.find(function(b){return b.type==='text';})||{}).text||'{}';
+  return t.replace(/```json|```/g,'').trim();
+}
+
+// NAVIGATION
+var CNAV=[
+  {id:'cervical',lbl:'Cervical Screening',ic:'&#128302;'},
+  {id:'drugs',lbl:'Drug Interactions',ic:'&#128138;'},
+  {id:'imm',lbl:'Child Immunization',ic:'&#128137;'},
+  {id:'mat',lbl:'Maternal Health',ic:'&#129328;'},
+  {id:'chat',lbl:'Doctors Chat',ic:'&#128172;'}
+];
+var QNAV=[
+  {id:'safety',lbl:'Patient Safety',ic:'&#128737;'},
+  {id:'audit',lbl:'Clinical Audit',ic:'&#128203;'},
+  {id:'mdr',lbl:'Maternal Death Review',ic:'&#127800;'},
+  {id:'fb',lbl:'Patient Feedback',ic:'&#11088;'}
+];
+
+function buildNav(){
+  var nc=document.getElementById('nc');
+  var nq=document.getElementById('nq');
+  CNAV.forEach(function(t){
+    var b=document.createElement('button');
+    b.className='nb'+(t.id===S.page?' on':'');
+    b.id='nb-'+t.id; b.innerHTML=t.ic+' '+t.lbl;
+    b.onclick=function(){nav(t.id);};
+    nc.appendChild(b);
+  });
+  QNAV.forEach(function(t){
+    var b=document.createElement('button');
+    b.className='nb qi'+(t.id===S.page?' on':'');
+    b.id='nb-'+t.id; b.innerHTML=t.ic+' '+t.lbl;
+    b.onclick=function(){nav(t.id);};
+    nq.appendChild(b);
+  });
+}
+
+function nav(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  var pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('on');
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on');});
+  var nb=document.getElementById('nb-'+id);
+  if(nb)nb.classList.add('on');
+  S.page=id;
+  if(id==='imm')renderImm();
+  if(id==='mat')renderMat();
+  if(id==='chat')renderChat();
+  if(id==='safety')renderSafety();
+  if(id==='audit')renderAudit();
+  if(id==='mdr')renderMDR();
+  if(id==='fb')renderFB();
+}
+
+// MODULE 1 — CERVICAL
+async function doCervical(){
+  var sym=document.getElementById('cx-sym').value.trim();
+  if(!sym){alert('Please describe symptoms.');return;}
+  var btn=document.getElementById('cx-btn');
+  btn.disabled=true;
+  setH('cx-bi',spn()); setH('cx-bt','Analysing...');
+  setH('cx-out','');
+  try{
+    var age=document.getElementById('cx-age').value;
+    var hist=document.getElementById('cx-hist').value;
+    var sys='Clinical AI for cervical cancer screening in Zambia. Respond ONLY in JSON with keys: riskLevel (Low|Moderate|High|Critical), riskScore (0-100), findings (array), redFlags (array), recommendations (array), nextSteps (string), disclaimer (string).';
+    var msg='Age:'+age+' LastTest:'+hist+' Symptoms:'+sym;
+    var j=JSON.parse(await callAI(sys,msg));
+    var rc=riskC(j.riskLevel);
+    var h='<div class="card glow">';
+    h+='<div style="display:flex;align-items:center;gap:13px;margin-bottom:15px">';
+    h+='<div style="width:70px;height:70px;border-radius:50%;border:3px solid '+rc+';background:'+rc+'18;display:flex;flex-direction:column;align-items:center;justify-content:center">';
+    h+='<span style="font-size:19px;font-weight:800;color:'+rc+';font-family:Syne,sans-serif">'+j.riskScore+'</span>';
+    h+='<span style="font-size:9px;color:var(--mut)">/100</span></div>';
+    h+='<div><label class="lbl">Risk Level</label>'+bdg(j.riskLevel,rc)+'</div></div>';
+    if(j.redFlags&&j.redFlags.length){
+      h+='<div style="background:'+RC.red+'11;border:1px solid '+RC.red+'30;border-radius:8px;padding:11px;margin-bottom:11px">';
+      h+='<div style="color:'+RC.red+';font-size:11px;font-weight:600;margin-bottom:5px">&#9888; Red Flags</div>';
+      j.redFlags.forEach(function(f){h+='<div style="font-size:11.5px;margin-bottom:2px">&bull; '+f+'</div>';});
+      h+='</div>';
+    }
+    h+='<div class="g2" style="margin-bottom:11px">';
+    h+='<div><label class="lbl">Findings</label>';
+    (j.findings||[]).forEach(function(f){h+='<div style="font-size:11.5px;margin-bottom:3px"><span style="color:'+RC.acc+'">&#9670;</span> '+f+'</div>';});
+    h+='</div><div><label class="lbl">Recommendations</label>';
+    (j.recommendations||[]).forEach(function(r){h+='<div style="font-size:11.5px;margin-bottom:3px"><span style="color:'+RC.grn+'">&#10003;</span> '+r+'</div>';});
+    h+='</div></div>';
+    h+='<div style="background:var(--surf);border-radius:8px;padding:11px;margin-bottom:9px"><label class="lbl">Next Steps</label><p style="font-size:12px;line-height:1.6">'+j.nextSteps+'</p></div>';
+    h+='<p style="font-size:10px;color:var(--mut);font-style:italic">&#9877; '+(j.disclaimer||'AI aid only — physician evaluation required.')+'</p></div>';
+    setH('cx-out',h);
+  }catch(e){setH('cx-out','<div class="card"><p style="color:var(--red)">Analysis failed. Please try again.</p></div>');}
+  btn.disabled=false; setH('cx-bi','&#128302;'); setH('cx-bt','Run AI Screening');
+}
+
+// MODULE 2 — DRUGS
+async function doDrugs(){
+  var meds=document.getElementById('dr-meds').value.trim();
+  if(!meds){alert('Please enter medications.');return;}
+  var btn=document.getElementById('dr-btn');
+  btn.disabled=true; setH('dr-bi',spn()); setH('dr-bt','Screening...');
+  setH('dr-out','');
+  try{
+    var cond=document.getElementById('dr-cond').value;
+    var sys='Clinical pharmacist AI in Zambia. Respond ONLY in JSON with keys: interactions (array of objects with drugs,severity,effect,mechanism,management), totalInteractions, criticalCount, overallRisk (Low|Moderate|High|Critical), generalAdvice, disclaimer.';
+    var j=JSON.parse(await callAI(sys,'Medications:'+meds+'\nConditions:'+(cond||'Not specified')));
+    var orc={Low:RC.grn,Moderate:RC.amb,High:RC.red,Critical:'#ff0044'}[j.overallRisk]||RC.mut;
+    var h='<div class="g3" style="margin-bottom:11px">';
+    h+='<div class="stb"><div class="sv" style="color:'+RC.acc+'">'+j.totalInteractions+'</div><div class="sl">Total Interactions</div></div>';
+    h+='<div class="stb"><div class="sv" style="color:'+RC.red+'">'+j.criticalCount+'</div><div class="sl">Critical / Major</div></div>';
+    h+='<div class="stb"><div class="sv" style="color:'+orc+'">'+j.overallRisk+'</div><div class="sl">Overall Risk</div></div></div>';
+    (j.interactions||[]).forEach(function(ix){
+      var sc=sevC(ix.severity);
+      h+='<div class="card" style="border-left:3px solid '+sc+'">';
+      h+='<div style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-weight:600;font-size:13px">'+((ix.drugs||[]).join(' &#8596; '))+'</span>'+bdg(ix.severity,sc)+'</div>';
+      h+='<div class="g2"><div><label class="lbl">Effect</label><p style="font-size:11.5px">'+ix.effect+'</p></div>';
+      h+='<div><label class="lbl">Mechanism</label><p style="font-size:11.5px">'+ix.mechanism+'</p></div></div>';
+      h+='<div style="margin-top:7px"><label class="lbl">Management</label><p style="font-size:11.5px">'+ix.management+'</p></div></div>';
+    });
+    if(j.generalAdvice)h+='<div class="card" style="background:'+RC.grn+'0d;border:1px solid '+RC.grn+'30"><label class="lbl">Pharmacist Advice</label><p style="font-size:12px">'+j.generalAdvice+'</p></div>';
+    setH('dr-out',h);
+  }catch(e){setH('dr-out','<div class="card"><p style="color:var(--red)">Check failed. Try again.</p></div>');}
+  btn.disabled=false; setH('dr-bi','&#128138;'); setH('dr-bt','Check Interactions');
+}
+
+// MODULE 3 — IMMUNIZATION
+var VX=[
+  {nm:'BCG',ag:'At birth',ds:'Tuberculosis'},
+  {nm:'OPV 0',ag:'At birth',ds:'Polio'},
+  {nm:'OPV 1 + Penta 1',ag:'6 weeks',ds:'Polio, DPT, HepB, Hib'},
+  {nm:'OPV 2 + Penta 2',ag:'10 weeks',ds:'Polio, DPT, HepB, Hib'},
+  {nm:'OPV 3 + Penta 3',ag:'14 weeks',ds:'Polio, DPT, HepB, Hib'},
+  {nm:'Measles 1',ag:'9 months',ds:'Measles'},
+  {nm:'Vitamin A (1st)',ag:'6 months',ds:'Vitamin A deficiency'},
+  {nm:'Measles 2 + Rubella',ag:'15-18 months',ds:'Measles, Rubella'},
+  {nm:'DPT Booster',ag:'18 months',ds:'Diphtheria, Pertussis, Tetanus'},
+  {nm:'TT (Pregnant)',ag:'1st ANC visit',ds:'Neonatal Tetanus'}
+];
+
+function renderImm(){
+  var h='';
+  VX.forEach(function(v){
+    var done=S.imDone[v.nm];
+    var bid='imb-'+v.nm.replace(/\s/g,'_');
+    h+='<div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border:1px solid '+(done?RC.grn+'44':'var(--bdr)')+';">';
+    h+='<div><div style="font-weight:600;font-size:12.5px;margin-bottom:2px">'+v.nm+'</div>';
+    h+='<div style="color:var(--mut);font-size:11px">'+v.ag+' &middot; '+v.ds+'</div></div>';
+    h+='<div style="display:flex;gap:7px;align-items:center">';
+    if(done)h+=bdg('&#10003; Scheduled',RC.grn);
+    h+='<button class="btn" id="'+bid+'" onclick="doVax(\''+v.nm.replace(/'/g,"\\'")+'\')" '+(done?'disabled':'')+' style="padding:5px 11px;font-size:11px">'+( done?'Sent':'&#128241; SMS')+'</button>';
+    h+='</div></div>';
+  });
+  setH('im-vx',h);
+}
+
+async function doVax(nm){
+  var v=VX.find(function(x){return x.nm===nm;});
+  if(!v)return;
+  var bid='imb-'+nm.replace(/\s/g,'_');
+  var btn=document.getElementById(bid);
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Sending...';}
+  var child=document.getElementById('im-child').value||'your baby';
+  var guard=document.getElementById('im-guard').value||'Dear Mother';
+  var phone=document.getElementById('im-phone').value||'+260 9XX XXX XXX';
+  try{
+    var sys='Generate warm Zambian SMS immunization reminders. Respond ONLY in JSON with keys: sms (string under 160 chars), followUp (string under 160 chars).';
+    var msg2='Child:'+child+', Guardian:'+guard+', Vaccine:'+v.nm+' at '+v.ag+', Protects:'+v.ds;
+    var j=JSON.parse(await callAI(sys,msg2,400));
+    S.imDone[nm]=true;
+    S.imLog.push({lbl:nm,msg:j.sms,to:phone,t:now(),c:RC.acc});
+    S.imLog.push({lbl:nm+' Follow-up',msg:j.followUp,to:phone,t:'48h later',c:RC.pur});
+    renderImm(); renderImmLog();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128241; SMS';}}
+}
+
+function renderImmLog(){
+  if(!S.imLog.length){setH('im-log','');return;}
+  var h='<div class="card"><label class="lbl">SMS Outbox Log</label>';
+  S.imLog.forEach(function(s){
+    h+='<div class="smsrow" style="border-left:3px solid '+s.c+'">';
+    h+='<div style="display:flex;justify-content:space-between;margin-bottom:4px">'+bdg(s.lbl,s.c)+'<span style="color:var(--mut);font-size:10px">'+s.to+' &middot; '+s.t+'</span></div>';
+    h+='<p style="font-size:11.5px">&ldquo;'+s.msg+'&rdquo;</p></div>';
+  });
+  h+='</div>';
+  setH('im-log',h);
+}
+
+// MODULE 4 — MATERNAL
+var ANC=[
+  {v:'ANC 1',t:'Before 12 weeks',p:'Booking history, blood tests, TT vaccination, iron/folic acid, HIV test, malaria prophylaxis',tr:1},
+  {v:'ANC 2',t:'20 weeks',p:'Anomaly scan, fetal movements, BP, urine dipstick, anaemia review',tr:2},
+  {v:'ANC 3',t:'26 weeks',p:'GDM screening, growth scan, anti-D if Rh negative, repeat FBC',tr:2},
+  {v:'ANC 4',t:'30 weeks',p:'Fetal position, symphysis-fundal height, BP, review results, birth plan',tr:3},
+  {v:'ANC 5',t:'34 weeks',p:'Repeat FBC, presentation, birth preparedness, danger signs education',tr:3},
+  {v:'ANC 6',t:'36 weeks',p:'Group B strep, engagement of head, hospital bag, PMTCT review',tr:3},
+  {v:'ANC 7',t:'38 weeks',p:'Confirm engagement, signs of labour, BP, protein, fetal movements',tr:3},
+  {v:'ANC 8',t:'40 weeks',p:'Post-dates discussion, induction options, Bishop score, maternal wellbeing',tr:3}
+];
+var PNC=[
+  {v:'PNC 1',t:'Within 24 hours',p:'Breastfeeding initiation, cord care, Vitamin K and Hep B for newborn, APGAR, maternal BP'},
+  {v:'PNC 2',t:'Day 3',p:'Breastfeeding support, lochia check, uterine involution, neonatal jaundice, mood assessment'},
+  {v:'PNC 3',t:'Day 7',p:'Wound check, BP, EPDS depression screen, family planning, HIV prophylaxis for baby'},
+  {v:'PNC 4',t:'6 weeks',p:'Full maternal check, contraception, baby milestones, PAP smear reminder'}
+];
+var ATYPES=['Ultrasound Scan','Lab Test / Blood Work','OGTT (Glucose Tolerance)','Specialist Referral','Physiotherapy','Nutrition Counselling','Mental Health Review','Family Planning','PMTCT Follow-up','High-Risk OB Review','Emergency Follow-up','Other'];
+
+function matTab(btn,tab){
+  document.querySelectorAll('#mat-stabs .stb2').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  S.matTab=tab; renderMat();
+}
+
+function renderMat(){
+  var t=S.matTab; var m=S.mom; var h='';
+  if(t==='reg'){
+    h='<div class="card">';
+    h+='<div style="color:var(--pnk);font-size:10px;font-weight:600;margin-bottom:11px">PATIENT REGISTRATION</div>';
+    h+='<div class="g2">';
+    h+='<div><label class="lbl">Mother\'s Name</label><input type="text" id="mm-n" value="'+m.name+'" oninput="S.mom.name=this.value" placeholder="e.g. Grace Mwansa"/></div>';
+    h+='<div><label class="lbl">Age</label><input type="number" id="mm-a" value="'+m.age+'" oninput="S.mom.age=this.value" placeholder="e.g. 26"/></div>';
+    h+='<div><label class="lbl">Phone (Zambia)</label><input type="text" id="mm-p" value="'+m.phone+'" oninput="S.mom.phone=this.value" placeholder="+260 9XX XXX XXX"/></div>';
+    h+='<div><label class="lbl">Facility</label><input type="text" id="mm-f" value="'+m.fac+'" oninput="S.mom.fac=this.value" placeholder="e.g. UTH, Kitwe Central"/></div>';
+    h+='<div><label class="lbl">Clinician</label><input type="text" id="mm-c" value="'+m.clin+'" oninput="S.mom.clin=this.value" placeholder="e.g. Dr. Banda"/></div>';
+    h+='<div><label class="lbl">Gravida</label><input type="number" id="mm-g" value="'+m.grav+'" oninput="S.mom.grav=this.value" placeholder="e.g. 2"/></div>';
+    h+='<div><label class="lbl">Para</label><input type="number" id="mm-pa" value="'+m.para+'" oninput="S.mom.para=this.value" placeholder="e.g. 1"/></div>';
+    h+='<div><label class="lbl">LMP</label><input type="date" id="mm-l" value="'+m.lmp+'" oninput="S.mom.lmp=this.value;renderMat()"/></div>';
+    h+='</div>';
+    if(m.lmp){
+      h+='<div class="g2" style="margin-top:12px">';
+      h+='<div style="background:'+RC.pnk+'11;border:1px solid '+RC.pnk+'30;border-radius:9px;padding:12px;text-align:center"><label class="lbl">EDD</label><div style="color:'+RC.pnk+';font-size:15px;font-weight:800;font-family:Syne,sans-serif">'+edd(m.lmp)+'</div></div>';
+      h+='<div style="background:'+RC.acc+'11;border:1px solid '+RC.acc+'30;border-radius:9px;padding:12px;text-align:center"><label class="lbl">Gestational Age</label><div style="color:'+RC.acc+';font-size:15px;font-weight:800;font-family:Syne,sans-serif">'+ga(m.lmp)+'</div></div>';
+      h+='</div>';
+    }
+    h+='</div>';
+  } else if(t==='anc'){
+    h='<div class="card" style="background:'+RC.pnk+'06;border:1px solid '+RC.pnk+'20;padding:11px 14px;margin-bottom:9px"><p style="font-size:11.5px;color:var(--mut)">WHO recommends 8+ ANC contacts. Each button generates booking SMS, 24h reminder, post-visit follow-up, and health tip.</p></div>';
+    ANC.forEach(function(v){
+      var done=S.ancDone[v.v]; var tc=triC(v.tr); var bid='anb-'+v.v.replace(/\s/g,'_');
+      h+='<div class="card" style="border-left:3px solid '+tc+';padding:12px 15px">';
+      h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap">';
+      h+='<div style="flex:1"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;align-items:center">';
+      h+='<span style="font-weight:700;font-size:13px">'+v.v+'</span>'+bdg('T'+v.tr,tc)+' '+bdg(v.t,RC.mut)+'</div>';
+      h+='<p style="font-size:11px;color:var(--mut);line-height:1.5">'+v.p+'</p></div>';
+      h+='<div style="display:flex;gap:6px;align-items:center">'+(done?bdg('&#10003;',RC.grn):'');
+      h+='<button class="btn pk" id="'+bid+'" onclick="doVisit(\''+v.v.replace(/'/g,"\\'")+'\')" '+(done?'disabled':'')+' style="padding:5px 11px;font-size:11px">'+(done?'Sent':'&#128241; Schedule')+'</button></div></div></div>';
+    });
+  } else if(t==='pnc'){
+    h='<div class="card" style="background:'+RC.grn+'06;border:1px solid '+RC.grn+'20;padding:11px 14px;margin-bottom:9px"><p style="font-size:11.5px;color:var(--mut)">Postnatal care is critical. Each visit generates 4 AI SMS messages.</p></div>';
+    PNC.forEach(function(v){
+      var done=S.pncDone[v.v]; var bid='pnb-'+v.v.replace(/\s/g,'_');
+      h+='<div class="card" style="border-left:3px solid var(--grn);padding:12px 15px">';
+      h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap">';
+      h+='<div style="flex:1"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;align-items:center">';
+      h+='<span style="font-weight:700;font-size:13px">'+v.v+'</span>'+bdg(v.t,RC.grn)+'</div>';
+      h+='<p style="font-size:11px;color:var(--mut);line-height:1.5">'+v.p+'</p></div>';
+      h+='<div style="display:flex;gap:6px;align-items:center">'+(done?bdg('&#10003;',RC.grn):'');
+      h+='<button class="btn" id="'+bid+'" onclick="doPNC(\''+v.v.replace(/'/g,"\\'")+'\')" '+(done?'disabled':'')+' style="padding:5px 11px;font-size:11px">'+(done?'Sent':'&#128241; Schedule')+'</button></div></div></div>';
+    });
+  } else if(t==='cust'){
+    var opts='<option value="">Select type...</option>';
+    ATYPES.forEach(function(a){opts+='<option>'+a+'</option>';});
+    h='<div class="card">';
+    h+='<div style="color:var(--pnk);font-size:10px;font-weight:600;margin-bottom:11px">CUSTOM APPOINTMENT SMS REMINDER</div>';
+    h+='<div class="g2" style="margin-bottom:11px">';
+    h+='<div><label class="lbl">Appointment Type</label><select id="ca-type">'+opts+'</select></div>';
+    h+='<div><label class="lbl">Date</label><input type="date" id="ca-date"/></div>';
+    h+='<div><label class="lbl">Time</label><input type="time" id="ca-time"/></div>';
+    h+='<div><label class="lbl">Reason</label><input type="text" id="ca-reason" placeholder="e.g. Elevated BP follow-up"/></div>';
+    h+='</div>';
+    h+='<label class="lbl">Preparation Notes</label>';
+    h+='<textarea id="ca-notes" rows="2" placeholder="e.g. Fast 8hrs, bring scan reports..." style="margin-bottom:11px"></textarea>';
+    h+='<button class="btn pk" id="ca-btn" onclick="doCustAppt()">&#128197; Schedule &amp; Send Reminder</button></div>';
+    S.custLog.forEach(function(a){
+      h+='<div class="card" style="border-left:3px solid var(--pnk)">';
+      h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><span style="font-weight:600">'+a.type+'</span>'+bdg('Scheduled',RC.pnk)+'</div>';
+      var items=[[' Booking',a.sms,RC.pnk],['&#9200; Reminder',a.reminder,RC.amb],['&#128203; Prep',a.prep,RC.pur]];
+      items.forEach(function(i){
+        h+='<div style="background:var(--surf);border-radius:6px;padding:8px;margin-bottom:5px">';
+        h+='<div style="color:'+i[2]+';font-size:10px;font-weight:600;margin-bottom:3px">'+i[0]+'</div>';
+        h+='<p style="font-size:11.5px">&ldquo;'+i[1]+'&rdquo;</p></div>';
+      });
+      h+='</div>';
+    });
+  } else {
+    var tot=S.matSms.length+S.custLog.length*3;
+    if(!tot){
+      h='<div class="card" style="text-align:center;padding:32px"><div style="font-size:32px;margin-bottom:7px">&#128429;</div><p style="color:var(--mut)">No SMS messages yet. Schedule ANC, PNC or custom appointments.</p></div>';
+    } else {
+      h='<div class="g3" style="margin-bottom:10px">';
+      h+='<div class="stb"><div class="sv" style="color:'+RC.acc+'">'+tot+'</div><div class="sl">Total SMS</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:'+RC.pnk+'">'+(Object.keys(S.ancDone).length*4)+'</div><div class="sl">ANC</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:'+RC.grn+'">'+(Object.keys(S.pncDone).length*4)+'</div><div class="sl">PNC</div></div></div>';
+      S.matSms.forEach(function(s){
+        h+='<div class="smsrow" style="border-left:3px solid '+s.c+'">'+bdg(s.lbl,s.c)+'<span style="color:var(--mut);font-size:10px;float:right">'+s.to+' &middot; '+s.t+'</span>';
+        h+='<p style="font-size:11.5px;margin-top:5px">&ldquo;'+s.msg+'&rdquo;</p></div>';
+      });
+    }
+  }
+  setH('mat-out',h);
+  var tab=document.getElementById('mat-sms-tab');
+  var tot2=S.matSms.length+S.custLog.length*3;
+  if(tab)tab.textContent='&#128172; SMS Log ('+tot2+')';
+}
+
+async function doVisit(vname){
+  var vx=ANC.find(function(x){return x.v===vname;});
+  if(!vx)return;
+  var bid='anb-'+vname.replace(/\s/g,'_');
+  var btn=document.getElementById(bid);
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Sending...';}
+  var m=S.mom;
+  try{
+    var sys='Generate warm Zambian maternal health SMS reminders. Respond ONLY in JSON with keys: appointmentSMS, reminderSMS, postVisitSMS, healthTip (all strings under 160 chars).';
+    var msg2='Mother:'+(m.name||'Dear Mother')+', G'+(m.grav||'?')+'P'+(m.para||'?')+', GA:'+(ga(m.lmp)||'?')+', EDD:'+(edd(m.lmp)||'?')+', Facility:'+(m.fac||'clinic')+', Visit:'+vx.v+' at '+vx.t+', Purpose:'+vx.p;
+    var j=JSON.parse(await callAI(sys,msg2,500));
+    S.ancDone[vname]=true;
+    var phone=m.phone||'+260 9XX';
+    S.matSms.push({lbl:vname+' Booking',msg:j.appointmentSMS,to:phone,t:now(),c:RC.pnk});
+    S.matSms.push({lbl:vname+' 24h Reminder',msg:j.reminderSMS,to:phone,t:'24h before',c:RC.amb});
+    S.matSms.push({lbl:vname+' Post-Visit',msg:j.postVisitSMS,to:phone,t:'After visit',c:RC.grn});
+    S.matSms.push({lbl:vname+' Health Tip',msg:j.healthTip,to:phone,t:'With booking',c:RC.acc});
+    renderMat();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128241; Schedule';}}
+}
+
+async function doPNC(vname){
+  var vx=PNC.find(function(x){return x.v===vname;});
+  if(!vx)return;
+  var bid='pnb-'+vname.replace(/\s/g,'_');
+  var btn=document.getElementById(bid);
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Sending...';}
+  var m=S.mom;
+  try{
+    var sys='Generate warm Zambian postnatal health SMS reminders. Respond ONLY in JSON with keys: appointmentSMS, reminderSMS, postVisitSMS, healthTip (all strings under 160 chars).';
+    var msg2='Mother:'+(m.name||'Dear Mother')+', Facility:'+(m.fac||'clinic')+', Visit:'+vx.v+' at '+vx.t+', Purpose:'+vx.p;
+    var j=JSON.parse(await callAI(sys,msg2,500));
+    S.pncDone[vname]=true;
+    var phone=m.phone||'+260 9XX';
+    S.matSms.push({lbl:vname+' Booking',msg:j.appointmentSMS,to:phone,t:now(),c:RC.pnk});
+    S.matSms.push({lbl:vname+' 24h Reminder',msg:j.reminderSMS,to:phone,t:'24h before',c:RC.amb});
+    S.matSms.push({lbl:vname+' Post-Visit',msg:j.postVisitSMS,to:phone,t:'After visit',c:RC.grn});
+    S.matSms.push({lbl:vname+' Health Tip',msg:j.healthTip,to:phone,t:'With booking',c:RC.acc});
+    renderMat();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128241; Schedule';}}
+}
+
+async function doCustAppt(){
+  var type=document.getElementById('ca-type').value;
+  var date=document.getElementById('ca-date').value;
+  if(!type||!date){alert('Please select appointment type and date.');return;}
+  var btn=document.getElementById('ca-btn');
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Generating...';}
+  var m=S.mom;
+  var time2=document.getElementById('ca-time').value;
+  var reason=document.getElementById('ca-reason').value;
+  var notes=document.getElementById('ca-notes').value;
+  try{
+    var sys='Generate Zambian maternal health appointment SMS. Respond ONLY in JSON with keys: sms (booking, under 160 chars), reminder (day-before, under 160 chars), prep (preparation instructions, under 120 chars).';
+    var msg2='Mother:'+(m.name||'Dear Mother')+', Appt:'+type+', Date:'+date+', Time:'+(time2||'TBC')+', Facility:'+(m.fac||'clinic')+', Reason:'+(reason||'routine')+', Notes:'+(notes||'none');
+    var j=JSON.parse(await callAI(sys,msg2,400));
+    S.custLog.push({type:type,date:date,sms:j.sms,reminder:j.reminder,prep:j.prep,to:m.phone||'+260 9XX',t:now()});
+    renderMat();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128197; Schedule &amp; Send Reminder';}}
+}
+
+// MODULE 5 — CHAT
+var DOCS=[
+  {id:1,n:'Dr. Aisha Banda',sp:'Gynaecology & Obstetrics',st:'online',av:'&#128105;&#8205;&#9877;'},
+  {id:2,n:'Dr. James Mwale',sp:'Internal Medicine',st:'online',av:'&#128104;&#8205;&#9877;'},
+  {id:3,n:'Dr. Fatima Phiri',sp:'Oncology',st:'busy',av:'&#128105;&#8205;&#9877;'},
+  {id:4,n:'Dr. Peter Tembo',sp:'Pharmacology',st:'offline',av:'&#128104;&#8205;&#9877;'}
+];
+function stc(s){return {online:RC.grn,busy:RC.amb,offline:RC.mut}[s];}
+
+function renderChat(){
+  if(!S.chatDoc)S.chatDoc=DOCS[0];
+  var dl='';
+  DOCS.forEach(function(d){
+    var sel=S.chatDoc&&S.chatDoc.id===d.id;
+    dl+='<div class="dc '+(sel?'on':'')+'" onclick="selDoc('+d.id+')">';
+    dl+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">';
+    dl+='<span style="font-size:17px">'+d.av+'</span>';
+    dl+='<div><div style="font-size:11.5px;font-weight:600">'+d.n+'</div><div style="font-size:10px;color:var(--mut)">'+d.sp+'</div></div></div>';
+    dl+='<div style="display:flex;align-items:center;gap:3px"><div style="width:6px;height:6px;border-radius:50%;background:'+stc(d.st)+'"></div><span style="font-size:10px;color:'+stc(d.st)+';text-transform:capitalize">'+d.st+'</span></div></div>';
+  });
+  setH('doc-list',dl);
+  var d=S.chatDoc;
+  setH('chat-hdr','<span style="font-size:21px">'+d.av+'</span><div><div style="font-weight:600;font-size:13px">'+d.n+'</div><div style="font-size:10.5px;color:var(--mut)">'+d.sp+'</div></div><div style="margin-left:auto;display:flex;align-items:center;gap:4px"><div style="width:6px;height:6px;border-radius:50%;background:'+stc(d.st)+'"></div><span style="font-size:10.5px;color:'+stc(d.st)+';text-transform:capitalize">'+d.st+'</span></div>');
+  renderMsgs();
+}
+
+function selDoc(id){S.chatDoc=DOCS.find(function(d){return d.id===id;});renderChat();}
+
+function renderMsgs(){
+  var msgs=S.chatHist[S.chatDoc&&S.chatDoc.id]||[];
+  var wrap=document.getElementById('chat-msgs');
+  if(!wrap)return;
+  if(!msgs.length){wrap.innerHTML='<div class="cempty">Start a consultation with '+S.chatDoc.n+'</div>';return;}
+  var h='';
+  msgs.forEach(function(m){
+    h+='<div style="display:flex;justify-content:'+(m.r==='u'?'flex-end':'flex-start')+'">';
+    h+='<div class="cbubble '+(m.r==='u'?'u':'a')+'">'+m.c+'<div class="ct">'+m.t+'</div></div></div>';
+  });
+  wrap.innerHTML=h;
+  wrap.scrollTop=wrap.scrollHeight;
+}
+
+async function doChat(){
+  var inp=document.getElementById('chat-in');
+  if(!inp||!inp.value.trim()||S.chatBusy)return;
+  var q=inp.value; inp.value='';
+  var id=S.chatDoc&&S.chatDoc.id;
+  if(!S.chatHist[id])S.chatHist[id]=[];
+  S.chatHist[id].push({r:'u',c:q,t:now()});
+  S.chatBusy=true;
+  document.getElementById('chat-sb').disabled=true;
+  renderMsgs();
+  var wrap=document.getElementById('chat-msgs');
+  var ti=document.createElement('div');
+  ti.id='typing'; ti.style.cssText='display:flex;align-items:center;gap:6px;padding:3px 0';
+  ti.innerHTML=spn()+'<span style="color:var(--mut);font-size:12px">'+S.chatDoc.n+' is typing...</span>';
+  if(wrap){wrap.appendChild(ti);wrap.scrollTop=wrap.scrollHeight;}
+  try{
+    var d=S.chatDoc;
+    var hist=S.chatHist[id].slice(0,-1);
+    var ctx=hist.map(function(h2){return (h2.r==='u'?'Colleague':d.n)+': '+h2.c;}).join('\n');
+    var sys='You are '+d.n+', specialist in '+d.sp+' at a Zambian referral hospital. Clinical peer consultation. Be professional and evidence-based. Reference Zambia MoH guidelines where relevant. Sign as Dr. '+d.n.split(' ').pop()+'.';
+    var txt=await callAI(sys,ctx+(ctx?'\n':'')+'Colleague: '+q,1000);
+    S.chatHist[id].push({r:'a',c:txt,t:now()});
+  }catch(e){S.chatHist[id].push({r:'a',c:'Unable to process. Please try again.',t:now()});}
+  var el=document.getElementById('typing');
+  if(el)el.remove();
+  S.chatBusy=false;
+  document.getElementById('chat-sb').disabled=false;
+  renderMsgs();
+}
+
+// MODULE 6 — SAFETY
+function safetyTab(btn,tab){
+  document.querySelectorAll('.stb2.rd').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on'); S.safTab=tab; renderSafety();
+}
+
+function renderSafety(){
+  var t=S.safTab; var h='';
+  if(t==='rep'){
+    var itypes=['Medication Error','Fall','Pressure Injury','Surgical Complication','Misidentification','Delayed Diagnosis','Equipment Failure','Infection / HAI','Communication Failure','Documentation Error','Other'];
+    var sevs=['Near Miss','Minor','Moderate','Major','Catastrophic'];
+    h='<div class="card">';
+    h+='<div style="color:var(--red);font-size:10px;font-weight:600;margin-bottom:11px">NEW INCIDENT REPORT</div>';
+    h+='<div class="g2" style="margin-bottom:11px">';
+    h+='<div><label class="lbl">Date &amp; Time</label><input type="datetime-local" id="si-dt"/></div>';
+    h+='<div><label class="lbl">Ward / Department</label><input type="text" id="si-ward" placeholder="e.g. Maternity Ward, OPD"/></div>';
+    h+='<div><label class="lbl">Incident Type</label><select id="si-type"><option value="">Select...</option>';
+    itypes.forEach(function(v){h+='<option>'+v+'</option>';});
+    h+='</select></div>';
+    h+='<div><label class="lbl">Severity</label><select id="si-sev"><option value="">Select...</option>';
+    sevs.forEach(function(v){h+='<option>'+v+'</option>';});
+    h+='</select></div>';
+    h+='<div><label class="lbl">Patient Code (anonymised)</label><input type="text" id="si-pt" placeholder="e.g. PT-2024-001"/></div>';
+    h+='<div><label class="lbl">Discovered By (role)</label><input type="text" id="si-by" placeholder="e.g. Staff Nurse"/></div>';
+    h+='</div>';
+    h+='<label class="lbl">Incident Description</label>';
+    h+='<textarea id="si-desc" rows="5" placeholder="Describe what happened, what was done, and the outcome..." style="margin-bottom:11px"></textarea>';
+    h+='<button class="btn rd" id="si-btn" onclick="doIncident()">&#128737; Submit &amp; Analyse</button></div>';
+  } else if(t==='ana'){
+    if(!S.lastAna){
+      h='<div class="card" style="text-align:center;padding:32px"><div style="font-size:32px;margin-bottom:7px">&#128269;</div><p style="color:var(--mut)">Submit an incident to see AI root cause analysis.</p></div>';
+    } else {
+      var a=S.lastAna;
+      var pc={Low:RC.grn,Medium:RC.amb,High:RC.red,Critical:'#ff0044'}[a.priority]||RC.mut;
+      h='<div class="g3" style="margin-bottom:11px">';
+      h+='<div class="stb"><div class="sv" style="color:'+pc+'">'+a.priority+'</div><div class="sl">Priority</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:'+RC.acc+';font-size:14px">'+(a.classification||'').split(' ').slice(0,2).join(' ')+'</div><div class="sl">Classification</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:'+(a.reportToAuthority?RC.red:RC.grn)+'">'+(a.reportToAuthority?'YES':'No')+'</div><div class="sl">Report Authority</div></div></div>';
+      var items2=[['&#9889; Immediate Actions',a.immediateActions,RC.red],['&#128269; Contributing Factors',a.contributingFactors,RC.amb],['&#127807; Root Causes',a.rootCauses,RC.org],['&#9881; System Issues',a.systemIssues,RC.pur],['&#10003; Corrective Actions',a.correctiveActions,RC.grn],['&#128737; Prevention',a.preventionStrategies,RC.acc]];
+      items2.forEach(function(item){
+        h+='<div class="card" style="border-left:3px solid '+item[2]+'"><div style="color:'+item[2]+';font-size:11px;font-weight:600;margin-bottom:7px">'+item[0]+'</div>';
+        (item[1]||[]).forEach(function(x){h+='<div style="font-size:11.5px;margin-bottom:3px;display:flex;gap:5px"><span style="color:'+item[2]+'">&#9658;</span>'+x+'</div>';});
+        h+='</div>';
+      });
+    }
+  } else {
+    var logtab=document.getElementById('saf-log-tab');
+    if(logtab)logtab.textContent='&#128193; Log ('+S.incidents.length+')';
+    if(!S.incidents.length){
+      h='<div class="card" style="text-align:center;padding:32px"><div style="font-size:32px;margin-bottom:7px">&#128193;</div><p style="color:var(--mut)">No incidents logged yet.</p></div>';
+    } else {
+      S.incidents.forEach(function(inc){
+        var sc=sevC(inc.sev);
+        h+='<div class="card" style="border-left:3px solid '+sc+'">';
+        h+='<div style="display:flex;justify-content:space-between;margin-bottom:5px;flex-wrap:wrap;gap:4px">';
+        h+='<span style="font-weight:600;font-size:12.5px">'+inc.type+'</span>';
+        h+='<div style="display:flex;gap:4px">'+bdg(inc.sev,sc)+bdg(inc.ana&&inc.ana.priority||'?',{Low:RC.grn,Medium:RC.amb,High:RC.red,Critical:'#ff0044'}[inc.ana&&inc.ana.priority]||RC.mut)+'</div></div>';
+        h+='<p style="font-size:11.5px;color:var(--mut);margin-bottom:4px">'+inc.desc.slice(0,110)+(inc.desc.length>110?'...':'')+'</p>';
+        h+='<div style="font-size:10px;color:var(--mut)">'+inc.ward+' &middot; '+inc.at+'</div></div>';
+      });
+    }
+  }
+  setH('saf-out',h);
+}
+
+async function doIncident(){
+  var type=document.getElementById('si-type').value;
+  var desc=document.getElementById('si-desc').value.trim();
+  if(!type||!desc){alert('Please fill incident type and description.');return;}
+  var btn=document.getElementById('si-btn');
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Analysing...';}
+  var ward=document.getElementById('si-ward').value;
+  var sev=document.getElementById('si-sev').value;
+  try{
+    var sys='Patient safety officer in Zambia. Root cause analysis. Respond ONLY in JSON with keys: immediateActions (array), contributingFactors (array), rootCauses (array), systemIssues (array), correctiveActions (array), preventionStrategies (array), reportToAuthority (boolean), classification (string), priority (Low|Medium|High|Critical).';
+    var j=JSON.parse(await callAI(sys,'Ward:'+ward+' Type:'+type+' Severity:'+sev+'\nDesc:'+desc));
+    S.lastAna=j;
+    S.incidents.unshift({type:type,desc:desc,ward:ward,sev:sev,ana:j,at:new Date().toLocaleString()});
+    var logtab=document.getElementById('saf-log-tab');
+    if(logtab)logtab.textContent='&#128193; Log ('+S.incidents.length+')';
+    document.querySelectorAll('.stb2.rd').forEach(function(b){b.classList.remove('on');});
+    var tabs=document.querySelectorAll('.stb2.rd');
+    if(tabs[1])tabs[1].classList.add('on');
+    S.safTab='ana'; renderSafety();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128737; Submit &amp; Analyse';}}
+}
+
+// MODULE 7 — AUDIT
+var ASTDS={
+  'Maternity Care':['ANC card present and updated','BP recorded at every visit','HIV test offered and documented','PMTCT protocol initiated if HIV+','Malaria prophylaxis given (IPT/SP)','TT vaccination documented','Birth plan documented','Partograph used during labour','Active management of 3rd stage done','Postnatal review within 24hrs'],
+  'Outpatient / OPD':['Patient triaged on arrival','Vital signs recorded','Diagnosis documented','Treatment plan documented','Drug allergies checked','Patient educated on medication','Follow-up appointment given','Referral documented if needed'],
+  'Pharmacy / Medicines':['Prescription legible and complete','Dose and route correct','Drug interactions checked','Medication dispensed correctly','Expiry dates verified','Cold chain maintained','Patient counselled on medication','Stock records updated'],
+  'Infection Prevention (IPC)':['Hand hygiene before patient contact','Hand hygiene after patient contact','PPE used appropriately','Sharps disposed safely','Waste segregated correctly','Sterilisation records maintained','Isolation precautions followed','Environmental cleaning documented']
+};
+
+function renderAudit(){
+  var stds=ASTDS[S.auArea]||[];
+  var ans=stds.filter(function(s){return S.auScores[S.auArea+'|'+s]!==undefined;}).length;
+  var comp=stds.filter(function(s){return S.auScores[S.auArea+'|'+s]==='y';}).length;
+  var pct=ans>0?Math.round(comp/stds.length*100):0;
+  var pc=pcC(pct);
+  var a=S.auAud;
+  var h='<div class="card">';
+  h+='<div class="g2" style="margin-bottom:11px">';
+  h+='<div><label class="lbl">Auditor Name</label><input type="text" id="au-n" value="'+a.name+'" oninput="S.auAud.name=this.value" placeholder="e.g. Sr. Chilufya"/></div>';
+  h+='<div><label class="lbl">Facility</label><input type="text" id="au-f" value="'+a.fac+'" oninput="S.auAud.fac=this.value" placeholder="e.g. Ndola Central Hospital"/></div>';
+  h+='<div><label class="lbl">Ward</label><input type="text" id="au-w" value="'+a.ward+'" oninput="S.auAud.ward=this.value" placeholder="e.g. Maternity Ward A"/></div>';
+  h+='<div><label class="lbl">Date of Audit</label><input type="date" id="au-d" value="'+a.date+'" oninput="S.auAud.date=this.value"/></div></div>';
+  h+='<label class="lbl">Audit Area</label><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">';
+  Object.keys(ASTDS).forEach(function(ar){
+    var sel=S.auArea===ar;
+    h+='<button onclick="setAuArea(\''+ar+'\')" style="background:'+(sel?RC.tel+'20':'var(--surf)')+';color:'+(sel?RC.tel:'var(--mut)')+';border:1px solid '+(sel?RC.tel+'45':'var(--bdr)')+';border-radius:6px;padding:4px 11px;cursor:pointer;font-family:Inter,sans-serif;font-size:11.5px;transition:all .2s">'+ar+'</button>';
+  });
+  h+='</div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">';
+  h+='<div style="font-size:11.5px;color:var(--mut)">'+ans+'/'+stds.length+' answered &middot; <span style="color:'+pc+';font-weight:600">'+pct+'% compliant</span></div>';
+  h+='<div style="width:44px;height:44px;border-radius:50%;border:3px solid '+pc+';background:'+pc+'14;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:'+pc+';font-family:Syne,sans-serif">'+pct+'%</div></div>';
+  stds.forEach(function(std){
+    var k=S.auArea+'|'+std; var v=S.auScores[k];
+    h+='<div class="arow"><span>'+std+'</span><div class="abtns">';
+    h+='<button class="ao '+(v==='y'?'y':'')+'" onclick="auSc(\''+k+'\',\'y\')">&#10003;</button>';
+    h+='<button class="ao '+(v==='n'?'n':'')+'" onclick="auSc(\''+k+'\',\'n\')">&#10007;</button>';
+    h+='<button class="ao '+(v==='na'?'na':'')+'" onclick="auSc(\''+k+'\',\'na\')">N/A</button>';
+    h+='</div></div>';
+  });
+  h+='<div style="margin-top:11px"><button class="btn tl" id="au-btn" onclick="doAudit()" '+(ans<3?'disabled':'')+'>&#128203; Generate AI Audit Report</button></div></div>';
+  if(S.auRes){
+    var r=S.auRes;
+    h+='<div class="card" style="background:'+pc+'0c;border:1px solid '+pc+'28"><label class="lbl">Audit Summary</label><p style="font-size:12px;line-height:1.6">'+r.summary+'</p></div>';
+    h+='<div class="g2">';
+    h+='<div class="card" style="border-left:3px solid '+RC.grn+'"><div style="color:'+RC.grn+';font-size:10px;font-weight:600;margin-bottom:6px">&#10003; STRENGTHS</div>';
+    (r.strengths||[]).forEach(function(s){h+='<div style="font-size:11.5px;margin-bottom:2px">&bull; '+s+'</div>';});
+    h+='</div><div class="card" style="border-left:3px solid '+RC.red+'"><div style="color:'+RC.red+';font-size:10px;font-weight:600;margin-bottom:6px">&#10007; GAPS</div>';
+    (r.gaps||[]).forEach(function(g){h+='<div style="font-size:11.5px;margin-bottom:2px">&bull; '+g+'</div>';});
+    h+='</div></div>';
+    h+='<div class="card" style="border-left:3px solid '+RC.tel+'"><div style="color:'+RC.tel+';font-size:10px;font-weight:600;margin-bottom:6px">&#127919; PRIORITY ACTIONS</div>';
+    (r.priorityActions||[]).forEach(function(x,i){h+='<div style="font-size:11.5px;margin-bottom:4px;display:flex;gap:6px">'+bdg(i+1,RC.tel)+' '+x+'</div>';});
+    if(r.timeframe)h+='<div style="margin-top:7px;font-size:10.5px;color:var(--mut)">Timeframe: '+r.timeframe+'</div>';
+    h+='</div>';
+  }
+  setH('audit-out',h);
+}
+
+function setAuArea(a){S.auArea=a;S.auRes=null;renderAudit();}
+function auSc(k,v){S.auScores[k]=v;renderAudit();}
+
+async function doAudit(){
+  var btn=document.getElementById('au-btn');
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Generating...';}
+  var stds=ASTDS[S.auArea]||[];
+  var comp=stds.filter(function(s){return S.auScores[S.auArea+'|'+s]==='y';}).length;
+  var pct=Math.round(comp/stds.length*100);
+  var gaps=stds.filter(function(s){return S.auScores[S.auArea+'|'+s]==='n';});
+  var a=S.auAud;
+  try{
+    var sys='Clinical quality auditor in Zambia. Respond ONLY in JSON with keys: summary (string), strengths (array), gaps (array), priorityActions (array of 3), timeframe (string), qaScore (number '+pct+').';
+    var msg2='Facility:'+(a.fac||'?')+' Ward:'+(a.ward||S.auArea)+' Auditor:'+(a.name||'?')+' Date:'+(a.date||'today')+'\nArea:'+S.auArea+' Compliance:'+pct+'% ('+comp+'/'+stds.length+')\nNon-compliant:'+gaps.join('; ');
+    S.auRes=JSON.parse(await callAI(sys,msg2));
+    renderAudit();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#128203; Generate AI Audit Report';}}
+}
+
+// MODULE 8 — MDR
+var DLIST=['Delay 1: Decision to seek care','Delay 2: Reaching the facility','Delay 3: Receiving adequate care'];
+
+function renderMDR(){
+  var h='<div class="card" style="background:'+RC.red+'06;border:1px solid '+RC.red+'20;padding:11px 14px;margin-bottom:9px"><p style="font-size:11.5px;color:var(--mut)">&#9888; All maternal deaths must be reviewed. Data is anonymised for quality improvement only.</p></div>';
+  h+='<div class="card"><div style="color:var(--pnk);font-size:10px;font-weight:600;margin-bottom:11px">CASE DETAILS</div>';
+  h+='<div class="g3" style="margin-bottom:11px">';
+  h+='<div><label class="lbl">Facility</label><input type="text" id="md-fac" placeholder="e.g. Kitwe Central"/></div>';
+  h+='<div><label class="lbl">Date of Death</label><input type="date" id="md-dt"/></div>';
+  h+='<div><label class="lbl">Maternal Age</label><input type="number" id="md-age" placeholder="e.g. 28"/></div>';
+  h+='<div><label class="lbl">Gravida</label><input type="number" id="md-gr" placeholder="e.g. 3"/></div>';
+  h+='<div><label class="lbl">Para</label><input type="number" id="md-pa" placeholder="e.g. 2"/></div>';
+  h+='<div><label class="lbl">GA (weeks)</label><input type="number" id="md-ga" placeholder="e.g. 38"/></div>';
+  h+='<div><label class="lbl">Place of Death</label><select id="md-pl"><option value="">Select...</option>';
+  ['Home','In transit','Health Post','Rural Health Centre','District Hospital','General Hospital','UTH / Referral'].forEach(function(v){h+='<option>'+v+'</option>';});
+  h+='</select></div>';
+  h+='<div><label class="lbl">Time Admission to Death</label><input type="text" id="md-tm" placeholder="e.g. 4 hours, DOA"/></div>';
+  h+='<div><label class="lbl">Avoidable?</label><select id="md-av"><option value="">Select...</option>';
+  ['Yes','Possibly','No','Unknown'].forEach(function(v){h+='<option>'+v+'</option>';});
+  h+='</select></div></div>';
+  h+='<label class="lbl">Cause of Death (medical)</label>';
+  h+='<input type="text" id="md-cause" placeholder="e.g. Postpartum haemorrhage, Eclampsia, Sepsis..." style="margin-bottom:11px"/>';
+  h+='<label class="lbl">Three Delays</label><div style="margin-bottom:11px">';
+  DLIST.forEach(function(d){
+    var on=S.mdrDelays.indexOf(d)>-1;
+    h+='<div class="drow '+(on?'on':'')+'" onclick="togDelay(\''+d.replace(/'/g,"\\'")+'\')"><div class="dchk '+(on?'on':'')+'">'+(on?'&#10003;':'')+'</div>'+d+'</div>';
+  });
+  h+='</div>';
+  h+='<div class="g2" style="margin-bottom:11px">';
+  h+='<div><label class="lbl">ANC History</label><textarea id="md-anc" rows="2" placeholder="e.g. 4 ANC visits..."></textarea></div>';
+  h+='<div><label class="lbl">Labour Care</label><textarea id="md-lab" rows="2" placeholder="e.g. Prolonged labour..."></textarea></div></div>';
+  h+='<label class="lbl">Case Narrative Summary</label>';
+  h+='<textarea id="md-sum" rows="5" placeholder="Summarise the full clinical course from admission to death..." style="margin-bottom:11px"></textarea>';
+  h+='<button class="btn pk" id="md-btn" onclick="doMDR()">&#127800; Submit MDR for AI Review</button></div>';
+  if(S.mdrRes){
+    var r=S.mdrRes;
+    var av=(r.avoidability||'').split(' ')[0];
+    var avc={Avoidable:RC.red,Possibly:RC.amb,Not:RC.grn}[av]||RC.mut;
+    var pc2={Immediate:'#ff0044',Urgent:RC.red,Routine:RC.amb}[r.priority]||RC.mut;
+    h+='<div class="g3" style="margin-bottom:11px">';
+    h+='<div class="stb"><div class="sv" style="color:'+avc+'">'+av+'</div><div class="sl">Avoidability</div></div>';
+    h+='<div class="stb"><div class="sv" style="color:'+pc2+'">'+r.priority+'</div><div class="sl">Priority</div></div>';
+    h+='<div class="stb"><div class="sv" style="color:'+(r.reportToNationalMDR?RC.red:RC.mut)+'">'+(r.reportToNationalMDR?'YES':'No')+'</div><div class="sl">Report National</div></div></div>';
+    var mdrItems=[['&#128269; Cause',r.causeOfDeath?[r.causeOfDeath]:[],RC.red],['&#8987; Three Delays',r.threeDelaysIdentified,RC.org],['&#128279; Contributing Factors',r.contributingFactors,RC.amb],['&#9881; System Failures',r.systemFailures,RC.pur],['&#10003; Recommendations',r.recommendations,RC.grn],['&#128218; Lessons Learned',r.lessonsLearned,RC.acc]];
+    mdrItems.forEach(function(item){
+      h+='<div class="card" style="border-left:3px solid '+item[2]+'"><div style="color:'+item[2]+';font-size:10px;font-weight:600;margin-bottom:6px">'+item[0]+'</div>';
+      (item[1]||[]).forEach(function(x){h+='<div style="font-size:11.5px;margin-bottom:3px;display:flex;gap:5px"><span style="color:'+item[2]+'">&#9658;</span>'+x+'</div>';});
+      h+='</div>';
+    });
+  }
+  setH('mdr-out',h);
+}
+
+function togDelay(d){
+  var i=S.mdrDelays.indexOf(d);
+  if(i>-1)S.mdrDelays.splice(i,1); else S.mdrDelays.push(d);
+  renderMDR();
+}
+
+async function doMDR(){
+  var cause=document.getElementById('md-cause').value.trim();
+  var sum=document.getElementById('md-sum').value.trim();
+  if(!cause||!sum){alert('Please fill in cause of death and case summary.');return;}
+  var btn=document.getElementById('md-btn');
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Analysing...';}
+  var fac=document.getElementById('md-fac').value;
+  var dt=document.getElementById('md-dt').value;
+  var age=document.getElementById('md-age').value;
+  var gr=document.getElementById('md-gr').value;
+  var pa=document.getElementById('md-pa').value;
+  var ga2=document.getElementById('md-ga').value;
+  var pl=document.getElementById('md-pl').value;
+  var tm=document.getElementById('md-tm').value;
+  var av=document.getElementById('md-av').value;
+  var anc=document.getElementById('md-anc').value;
+  var lab=document.getElementById('md-lab').value;
+  try{
+    var sys='Zambia MDR committee chair. Respond ONLY in JSON with keys: causeOfDeath (string), threeDelaysIdentified (array), avoidability (Avoidable|Possibly Avoidable|Not Avoidable), contributingFactors (array), systemFailures (array), recommendations (array), lessonsLearned (array), reportToNationalMDR (boolean), priority (Routine|Urgent|Immediate).';
+    var msg2='Facility:'+(fac||'?')+' Age:'+(age||'?')+' G'+(gr||'?')+'P'+(pa||'?')+' GA:'+(ga2||'?')+'wks Place:'+(pl||'?')+' Time:'+(tm||'?')+'\nCause:'+cause+'\nDelays:'+S.mdrDelays.join('; ')+' Avoidable:'+(av||'?')+'\nANC:'+(anc||'?')+' Labour:'+(lab||'?')+'\nSummary:'+sum;
+    S.mdrRes=JSON.parse(await callAI(sys,msg2));
+    S.mdrDone.unshift({cause:cause,fac:fac,dt:dt,at:new Date().toLocaleString()});
+    renderMDR();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#127800; Submit MDR for AI Review';}}
+}
+
+// MODULE 9 — FEEDBACK
+var FBQ=[['q1','Quality of care received'],['q2','Staff attitude and communication'],['q3','Waiting time'],['q4','Cleanliness and environment'],['q5','Overall satisfaction']];
+var EMOJIS2=['&#128542;','&#128577;','&#128528;','&#128578;','&#128513;'];
+
+function fbTab(btn,tab){
+  document.querySelectorAll('.stb2.zg').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on'); S.fbTab=tab; renderFB();
+}
+
+function renderFB(){
+  var t=S.fbTab; var f=S.fbF; var resp=S.fbResp; var h='';
+  if(t==='srv'){
+    h='<div class="card">';
+    h+='<div style="color:var(--zg);font-size:10px;font-weight:600;margin-bottom:11px">PATIENT EXIT SURVEY</div>';
+    h+='<div class="g3" style="margin-bottom:13px">';
+    h+='<div><label class="lbl">Facility</label><input type="text" id="fb-fac" value="'+f.fac+'" oninput="S.fbF.fac=this.value" placeholder="e.g. Chipata General"/></div>';
+    h+='<div><label class="lbl">Ward / Service</label><input type="text" id="fb-ward" value="'+f.ward+'" oninput="S.fbF.ward=this.value" placeholder="e.g. Maternity, OPD"/></div>';
+    h+='<div><label class="lbl">Date</label><input type="date" id="fb-date" value="'+f.date+'" oninput="S.fbF.date=this.value"/></div></div>';
+    FBQ.forEach(function(q){
+      h+='<div style="margin-bottom:13px"><label class="lbl">'+q[1]+'</label><div style="display:flex;gap:4px">';
+      for(var v=1;v<=5;v++){
+        var sel=f[q[0]]===String(v);
+        h+='<button onclick="fbSc(\''+q[0]+'\',\''+v+'\')" style="flex:1;background:'+(sel?'rgba(25,140,55,.12)':'var(--surf)')+';color:'+(sel?'var(--zg)':'var(--mut)')+';border:1px solid '+(sel?'rgba(25,140,55,.35)':'var(--bdr)')+';border-radius:7px;padding:7px 3px;cursor:pointer;font-size:11px;text-align:center;transition:all .2s">';
+        h+='<div style="font-size:17px;margin-bottom:1px">'+EMOJIS2[v-1]+'</div>'+v+'</button>';
+      }
+      h+='</div></div>';
+    });
+    h+='<label class="lbl">Additional Comments</label>';
+    h+='<textarea id="fb-com" rows="2" placeholder="What can we improve? What did we do well?" style="margin-bottom:11px">'+f.com+'</textarea>';
+    var allAns=FBQ.every(function(q){return f[q[0]];});
+    h+='<button class="btn zg" id="fb-btn" onclick="doFBSubmit()" '+(allAns?'':'disabled')+'>&#11088; Submit Feedback</button></div>';
+  } else if(t==='res'){
+    var restab=document.getElementById('fb-res-tab');
+    if(restab)restab.textContent='&#128202; Results ('+resp.length+')';
+    if(!resp.length){
+      h='<div class="card" style="text-align:center;padding:32px"><div style="font-size:32px;margin-bottom:7px">&#128202;</div><p style="color:var(--mut)">No responses yet.</p></div>';
+    } else {
+      var avg2=(resp.reduce(function(a,r){return a+FBQ.reduce(function(s,q){return s+Number(r[q[0]]||0);},0)/FBQ.length;},0)/resp.length).toFixed(1);
+      h='<div class="g3" style="margin-bottom:11px">';
+      h+='<div class="stb"><div class="sv" style="color:var(--zg)">'+resp.length+'</div><div class="sl">Total</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:var(--acc)">'+avg2+'/5</div><div class="sl">Average</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:var(--grn)">'+resp.filter(function(r){return FBQ.every(function(q){return r[q[0]]==='5';});}).length+'</div><div class="sl">Top Score</div></div></div>';
+      FBQ.forEach(function(q){
+        var av3=resp.reduce(function(a,r){return a+Number(r[q[0]]||0);},0)/resp.length;
+        var pct=av3/5*100; var pc=pcC(pct);
+        h+='<div class="card" style="padding:11px 14px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px">'+q[1]+'</span><span style="color:'+pc+';font-weight:700">'+av3.toFixed(1)+'/5</span></div>';
+        h+='<div class="pb"><div class="pf" style="width:'+pct+'%;background:'+pc+'"></div></div></div>';
+      });
+      var coms=resp.filter(function(r){return r.com;});
+      if(coms.length){
+        h+='<div class="card"><label class="lbl">Patient Comments</label>';
+        coms.forEach(function(r){h+='<div style="background:var(--surf);border-radius:6px;padding:8px;margin-bottom:4px;font-size:11.5px;font-style:italic">&ldquo;'+r.com+'&rdquo;</div>';});
+        h+='</div>';
+      }
+    }
+  } else {
+    if(!resp.length){
+      h='<div class="card" style="text-align:center;padding:32px"><div style="font-size:32px;margin-bottom:7px">&#129302;</div><p style="color:var(--mut)">Collect at least 1 response to generate AI analysis.</p></div>';
+    } else if(!S.fbAna){
+      h='<div class="card" style="text-align:center;padding:28px"><p style="color:var(--mut);margin-bottom:13px">'+resp.length+' response'+(resp.length>1?'s':'')+' ready for AI analysis</p><button class="btn zg" id="fb-ai" onclick="doFBAna()">&#129302; Run AI Sentiment Analysis</button></div>';
+    } else {
+      var a=S.fbAna;
+      var rc={Poor:RC.red,Fair:RC.amb,Good:RC.tel,'Very Good':RC.grn,Excellent:RC.zg}[a.rating]||RC.mut;
+      h='<div class="g2" style="margin-bottom:11px">';
+      h+='<div class="stb"><div class="sv" style="color:var(--zg)">'+a.overallScore+'</div><div class="sl">Overall Score</div></div>';
+      h+='<div class="stb"><div class="sv" style="color:'+rc+';font-size:16px">'+a.rating+'</div><div class="sl">Rating</div></div></div>';
+      var fbItems=[['&#128170; Strengths',a.topStrengths,RC.grn],['&#9888; Complaints',a.topComplaints,RC.red],['&#128172; Sentiment',a.sentimentThemes,RC.pur],['&#128680; Urgent Actions',a.urgentActions,RC.org],['&#10003; QI Recommendations',a.recommendations,RC.zg]];
+      fbItems.forEach(function(item){
+        h+='<div class="card" style="border-left:3px solid '+item[2]+'"><div style="color:'+item[2]+';font-size:10px;font-weight:600;margin-bottom:6px">'+item[0]+'</div>';
+        (item[1]||[]).forEach(function(x){h+='<div style="font-size:11.5px;margin-bottom:3px;display:flex;gap:5px"><span style="color:'+item[2]+'">&#9658;</span>'+x+'</div>';});
+        h+='</div>';
+      });
+      if(a.trendInsight)h+='<div class="card" style="background:'+RC.zg+'0a;border:1px solid '+RC.zg+'28"><label class="lbl">Trend Insight</label><p style="font-size:12px;line-height:1.6">'+a.trendInsight+'</p></div>';
+      h+='<button class="btn" onclick="S.fbAna=null;renderFB()" style="margin-top:3px">&#8635; Re-analyse</button>';
+    }
+  }
+  setH('fb-out',h);
+}
+
+function fbSc(k,v){S.fbF[k]=v;renderFB();}
+
+function doFBSubmit(){
+  if(!FBQ.every(function(q){return S.fbF[q[0]];})){alert('Please answer all questions.');return;}
+  S.fbResp.push(Object.assign({},S.fbF,{id:Date.now(),at:now()}));
+  S.fbF={fac:S.fbF.fac,ward:S.fbF.ward,date:S.fbF.date,q1:'',q2:'',q3:'',q4:'',q5:'',com:''};
+  S.fbAna=null;
+  var rt=document.getElementById('fb-res-tab');
+  if(rt)rt.textContent='&#128202; Results ('+S.fbResp.length+')';
+  renderFB();
+}
+
+async function doFBAna(){
+  var btn=document.getElementById('fb-ai');
+  if(btn){btn.disabled=true;btn.innerHTML=spn()+'Analysing...';}
+  var summary=FBQ.map(function(q){
+    var av=S.fbResp.reduce(function(a,r){return a+Number(r[q[0]]||0);},0)/S.fbResp.length;
+    return q[1]+': avg '+av.toFixed(1)+'/5';
+  }).join('; ');
+  var coms=S.fbResp.filter(function(r){return r.com;}).map(function(r){return r.com;}).join(' | ');
+  try{
+    var sys='Healthcare quality analyst in Zambia. Respond ONLY in JSON with keys: overallScore (string like X.X/5), rating (Poor|Fair|Good|Very Good|Excellent), topStrengths (array), topComplaints (array), sentimentThemes (array), urgentActions (array), recommendations (array), trendInsight (string).';
+    S.fbAna=JSON.parse(await callAI(sys,'Facility:'+(S.fbResp[0]&&S.fbResp[0].fac||'?')+' Responses:'+S.fbResp.length+'\nScores:'+summary+'\nComments:'+(coms||'None')));
+    renderFB();
+  }catch(e){if(btn){btn.disabled=false;btn.innerHTML='&#129302; Run AI Sentiment Analysis';}}
+}
+
+// INIT
+buildNav();
+renderImm();
+renderMat();
+renderChat();
+renderSafety();
+renderAudit();
+renderMDR();
+renderFB();
+</script>
+</body>
+</html>
